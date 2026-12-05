@@ -1,40 +1,34 @@
-import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { writeFileSync, mkdirSync, chmodSync } from 'node:fs';
+import { join } from 'node:path';
+
+// "The House Keeps the Light On" — a goodbye to the childhood home,
+// typed in the family group chat the night the sale closed, never sent.
+const POEM = `I typed it in the driveway, engine running,
+the For Sale sign already gone from the lawn:
+Goodbye, house. Thank you for keeping us.
+
+The kitchen wall still knows my height in pencil,
+every birthday marked in the doorframe's grain.
+I wanted to tell the rooms they did their work —
+held the arguments, the fevers, the burnt-toast Sundays,
+the dog asleep in the doorway like a held door.
+
+Instead I watched the porch light come on
+with no one left to come home to it,
+and deleted the sentence like a tenant
+leaving the key under the mat one last time.
+
+Somewhere inside, the radiators tick their old code.
+The house keeps the light on for a family
+that has already moved out.`;
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR;
-if (!outDir) {
-  throw new Error("MAKEFUN_OUTPUT_DIR is not set");
-}
-
-const lines: string[] = [
-  "At 2:14 a.m. the screen was the only light in the room,",
-  "and the words were already there, typed and waiting:",
-  "I'm sorry. I was wrong. I miss the way we were.",
-  "",
-  "My thumb hovered over send like a held breath,",
-  "and the little blue arrow glowed, patient as a doorbell",
-  "nobody rings.",
-  "",
-  "I read the message back until the words went strange,",
-  "until sorry sounded like a coin dropped down a well,",
-  "until I could hear the silence that would follow —",
-  "read, 2:14 a.m., and nothing after.",
-  "",
-  "So I let it sink. Not deleted, not sent,",
-  "just folded into the drafts where unsaid things go,",
-  "a small paper boat I never put on the water.",
-  "Some nights I still open it, just to check",
-  "that the words are still there, still true,",
-  "still mine to keep, still too late to send.",
-];
-
-const poem = lines.join("\n");
-
+if (!outDir) throw new Error('MAKEFUN_OUTPUT_DIR is not set');
 mkdirSync(outDir, { recursive: true });
-const outFile = join(outDir, "entry.txt");
-writeFileSync(outFile, poem, "utf8");
+const outFile = join(outDir, 'entry.txt');
+writeFileSync(outFile, POEM, 'utf8');
 try {
   chmodSync(outFile, 0o644);
 } catch {
-  // The poem is already written; a chmod failure must not lose it.
+  // file permissions are best-effort; the poem itself is already written
 }
